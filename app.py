@@ -25,7 +25,9 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parent
-STATIC_DIR = ROOT / "web"
+# Render's browser upload keeps web assets at the repository root, while local
+# development keeps them in web/. Support both layouts.
+STATIC_DIR = ROOT / "web" if (ROOT / "web").is_dir() else ROOT
 DATABASE_PATH = ROOT / "shop.db"
 
 
