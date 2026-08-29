@@ -75,6 +75,9 @@ function renderGame(game) {
   $("#energy-balance").textContent = game.energy;
   $("#energy-max").textContent = game.max_energy;
   $("#energy-progress").style.width = `${(game.energy / game.max_energy) * 100}%`;
+  $("#level-balance").textContent = game.level;
+  $("#xp-label").textContent = `${game.xp} / ${game.next_level_xp} XP`;
+  $("#xp-progress").style.width = `${Math.min(100, (game.xp / game.next_level_xp) * 100)}%`;
   $("#daily-button").disabled = game.daily_claimed;
   $("#daily-button").textContent = game.daily_claimed
     ? "✅ 오늘의 보상을 받았습니다"
@@ -96,7 +99,9 @@ async function performGameAction(path, successMessage) {
   try {
     const { game } = await api(path, { method: "POST", body: "{}" });
     renderGame(game);
-    toast(`${successMessage} +${game.earned_coins.toLocaleString()} 코인`);
+    const detail = game.encounter ? `${game.encounter} ` : "";
+    const levelUp = game.level_up ? ` 레벨 ${game.level} 달성!` : "";
+    toast(`${detail}${successMessage} +${game.earned_coins.toLocaleString()} 코인${levelUp}`);
   } catch (error) {
     toast(error.message);
     await loadGame();

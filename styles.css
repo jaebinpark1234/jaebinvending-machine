@@ -35,6 +35,9 @@ h2 { font-size: 23px; letter-spacing: -.7px; }
 .game-stats strong { color: var(--text); font-size: 26px; }
 .energy-bar { height: 8px; overflow: hidden; margin-bottom: 18px; border-radius: 999px; background: #0b1422; }
 .energy-bar span { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #39b6ff, #58e1a4); transition: width .25s; }
+.xp-row { display: flex; justify-content: space-between; margin: 10px 0 5px; color: var(--muted); font-size: 12px; }
+.xp-bar { height: 5px; overflow: hidden; margin-bottom: 18px; border-radius: 999px; background: #0b1422; }
+.xp-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--gold); transition: width .25s; }
 .play-button, .daily-button { width: 100%; padding: 14px; border: 0; border-radius: 13px; color: #fff; font-weight: 800; cursor: pointer; }
 .play-button { background: linear-gradient(135deg, #2587ee, #396ee7); }
 .daily-button { margin-top: 9px; background: #3a315e; color: #f1dcff; }
