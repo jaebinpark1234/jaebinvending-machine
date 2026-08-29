@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070a11" />
+    <title>Game Vault</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="brand-mark">GV</div>
+        <div>
+          <p class="eyebrow">OFFICIAL DIGITAL STORE</p>
+          <h1>Game Vault</h1>
+        </div>
+        <span class="star-balance" aria-label="Telegram Stars">⭐</span>
+      </header>
+
+      <section class="welcome-card">
+        <p class="eyebrow">WELCOME</p>
+        <h2 id="welcome-name">상점에 오신 것을 환영합니다</h2>
+        <p>안전한 Telegram Stars 결제로 디지털 상품을 바로 이용하세요.</p>
+      </section>
+
+      <section id="game-view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DAILY RUN</p>
+            <h2>오늘의 모험</h2>
+          </div>
+          <span class="secure">무료 플레이</span>
+        </div>
+        <div class="game-card">
+          <div class="game-stats">
+            <div><span>보유 코인</span><strong id="coin-balance">0</strong></div>
+            <div><span>에너지</span><strong><span id="energy-balance">0</span>/<span id="energy-max">20</span></strong></div>
+          </div>
+          <div class="energy-bar"><span id="energy-progress"></span></div>
+          <button id="play-button" class="play-button">⚔️ 탐험하고 코인 받기</button>
+          <button id="daily-button" class="daily-button">🎁 오늘의 보상 받기 · +100 코인</button>
+          <p id="game-status" class="game-status">Telegram 계정으로 플레이 기록이 안전하게 저장됩니다.</p>
+        </div>
+        <div class="tip-card"><strong>플레이 팁</strong><p>1분마다 에너지가 1 회복됩니다. 매일 접속해 보너스를 챙기고, 모은 코인으로 상점 상품을 구매하세요.</p></div>
+      </section>
+
+      <section id="store-view" class="hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CATALOG</p>
+            <h2>인기 상품</h2>
+          </div>
+          <span class="secure">Stars 결제</span>
+        </div>
+        <div id="product-list" class="product-list" aria-live="polite">
+          <div class="loading">상품을 불러오는 중…</div>
+        </div>
+      </section>
+
+      <section id="orders-view" class="hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ORDERS</p>
+            <h2>구매 내역</h2>
+          </div>
+        </div>
+        <div id="order-list" class="order-list"></div>
+      </section>
+
+      <section id="support-view" class="hidden support-card">
+        <p class="eyebrow">PAYMENT SUPPORT</p>
+        <h2>결제 및 환불 문의</h2>
+        <p>텔레그램 채팅에서 <code>/paysupport</code>를 보내고 주문 번호를 함께 알려 주세요.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="상점 탐색">
+      <button class="nav-item active" data-view="game-view"><span>⚔</span>게임</button>
+      <button class="nav-item" data-view="store-view"><span>⌂</span>상점</button>
+      <button class="nav-item" data-view="orders-view"><span>▣</span>구매 내역</button>
+      <button class="nav-item" data-view="support-view"><span>?</span>문의</button>
+    </nav>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

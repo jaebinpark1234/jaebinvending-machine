@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: telegram-game-shop
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: RUN_MODE
+        value: web
+      - key: STORE_MODE
+        value: preview
+      - key: APP_URL
+        value: https://telegram-game-shop.onrender.com
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true
+      - key: ADMIN_TELEGRAM_IDS
+        value: ""
+      - key: PORT
+        value: "3000"
