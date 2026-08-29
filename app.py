@@ -127,10 +127,20 @@ def initialize_database() -> None:
                 max_energy INTEGER NOT NULL DEFAULT 20 CHECK(max_energy > 0),
                 last_energy_at INTEGER NOT NULL,
                 total_actions INTEGER NOT NULL DEFAULT 0 CHECK(total_actions >= 0),
-                last_daily_claim TEXT
+                last_daily_claim TEXT,
+                xp INTEGER NOT NULL DEFAULT 0 CHECK(xp >= 0),
+                level INTEGER NOT NULL DEFAULT 1 CHECK(level > 0),
+                victories INTEGER NOT NULL DEFAULT 0 CHECK(victories >= 0)
             );
             """
         )
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(player_state)")}
+        if "xp" not in columns:
+            conn.execute("ALTER TABLE player_state ADD COLUMN xp INTEGER NOT NULL DEFAULT 0")
+        if "level" not in columns:
+            conn.execute("ALTER TABLE player_state ADD COLUMN level INTEGER NOT NULL DEFAULT 1")
+        if "victories" not in columns:
+            conn.execute("ALTER TABLE player_state ADD COLUMN victories INTEGER NOT NULL DEFAULT 0")
         product_count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
         if product_count == 0:
             # 예시 상품입니다. 실제 판매 상품과 Stars 가격으로 바꾸세요.
@@ -282,6 +292,10 @@ def get_game_state(user_id: int) -> dict[str, Any]:
         "energy": state["energy"],
         "max_energy": state["max_energy"],
         "total_actions": state["total_actions"],
+        "xp": state["xp"],
+        "level": state["level"],
+        "victories": state["victories"],
+        "next_level_xp": state["level"] * 100,
         "daily_claimed": state["last_daily_claim"] == utc_day(),
         "energy_regen_seconds": 60,
     }
@@ -297,18 +311,32 @@ def play_game_action(user_id: int) -> dict[str, Any]:
         energy, last_energy_at = _regenerate_energy(state)
         if energy < 1:
             raise ValueError("에너지가 부족합니다. 잠시 후 다시 시도해 주세요.")
-        reward = 5 + secrets.randbelow(8)
+        encounters = [
+            ("슬라임 무리를 물리쳤습니다!", 8, 18),
+            ("보물 상자를 발견했습니다!", 14, 12),
+            ("고대 수호자와 전투에서 승리했습니다!", 24, 30),
+        ]
+        encounter, reward, earned_xp = encounters[secrets.randbelow(len(encounters))]
+        xp = state["xp"] + earned_xp
+        level = state["level"]
+        max_energy = state["max_energy"]
+        if xp >= level * 100:
+            level += 1
+            max_energy += 2
         conn.execute(
             """
             UPDATE player_state
-            SET coins = coins + ?, energy = ?, last_energy_at = ?,
-                total_actions = total_actions + 1
+            SET coins = coins + ?, energy = ?, max_energy = ?, last_energy_at = ?,
+                total_actions = total_actions + 1, xp = ?, level = ?, victories = victories + 1
             WHERE telegram_user_id = ?
             """,
-            (reward, energy - 1, last_energy_at, user_id),
+            (reward, min(max_energy, energy - 1), max_energy, last_energy_at, xp, level, user_id),
         )
     result = get_game_state(user_id)
     result["earned_coins"] = reward
+    result["earned_xp"] = earned_xp
+    result["encounter"] = encounter
+    result["level_up"] = result["level"] > state["level"]
     return result
 
 
