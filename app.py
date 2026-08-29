@@ -514,7 +514,12 @@ def send_store_button(chat_id: int) -> None:
             "sendMessage",
             {
                 "chat_id": chat_id,
-                "text": "🎮 Gg012 게임을 개발하고 있습니다.\n출시와 함께 게임·시즌 패스·꾸미기 상품을 Telegram Stars로 판매할 예정입니다.\n\n현재는 출시 준비 단계입니다.",
+                "text": "🎮 Gg012 게임에 오신 것을 환영합니다.\n아래 버튼으로 게임을 먼저 플레이해 보세요.\n\n상점 결제는 출시 준비가 끝난 뒤 활성화됩니다.",
+                "reply_markup": {
+                    "inline_keyboard": [
+                        [{"text": "🎮 게임 열기", "web_app": {"url": CFG.app_url}}]
+                    ]
+                } if CFG.app_url and not CFG.app_url.endswith("example.com") else None,
             },
         )
         return
